@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Borderlands 2 save permission manager for Linux/Steam/Proton."""
+"""Borderlands 2 save permission manager for Windows and Linux/Steam/Proton."""
 import argparse
 import os
 from pathlib import Path
@@ -37,7 +37,40 @@ def steam_libraries():
     return sorted(libraries)
 
 
+def windows_documents():
+    """Resolve the current user's Documents folder, including redirection."""
+    import ctypes
+    from ctypes import wintypes
+    from uuid import UUID
+
+    # FOLDERID_Documents; UUID bytes_le matches the Windows GUID layout.
+    folder_id = (ctypes.c_ubyte * 16).from_buffer_copy(
+        UUID('FDD39AD0-238F-46AF-ADB4-6C85480369C7').bytes_le)
+    result = ctypes.c_void_p()
+    try:
+        get_folder = ctypes.windll.shell32.SHGetKnownFolderPath
+        get_folder.argtypes = (ctypes.c_void_p, wintypes.DWORD,
+                               wintypes.HANDLE, ctypes.POINTER(ctypes.c_void_p))
+        get_folder.restype = ctypes.c_long
+        free = ctypes.windll.ole32.CoTaskMemFree
+        free.argtypes = (ctypes.c_void_p,)
+        free.restype = None
+        try:
+            if get_folder(ctypes.byref(folder_id), 0, None, ctypes.byref(result)) == 0 and result.value:
+                return Path(ctypes.wstring_at(result.value))
+        finally:
+            if result.value:
+                free(result)
+    except (OSError, AttributeError):
+        pass
+    return Path.home() / 'Documents'
+
+
 def discover_save_roots():
+    if os.name == 'nt':
+        candidate = windows_documents() / SAVE_SUBPATH
+        return [candidate.resolve()] if candidate.is_dir() else []
+
     roots = set()
     for library in steam_libraries():
         users = library / 'steamapps/compatdata' / APP_ID / 'pfx/drive_c/users'
@@ -62,7 +95,7 @@ def list_saves(roots):
 
 
 def read_only(path):
-    """Check the owner write bit (used by Wine for the read-only attribute)."""
+    """Check the owner write bit (also reflects the Windows read-only attribute)."""
     return not bool(path.stat().st_mode & stat.S_IWUSR)
 
 
@@ -72,6 +105,19 @@ def set_read_only(path, enabled):
     Protect: clear all write bits. Unprotect: enable owner write only.
     Existing read/execute bits are preserved; group/other write bits are not added.
     """
+    if os.name == 'nt':
+        # Windows chmod maps the write bit to FILE_ATTRIBUTE_READONLY.
+        info = path.lstat()
+        if not stat.S_ISREG(info.st_mode) or path.is_symlink():
+            raise OSError('Not a regular save file')
+        mode = stat.S_IMODE(info.st_mode)
+        target = (mode & ~stat.S_IWRITE) if enabled else (mode | stat.S_IWRITE)
+        if target != mode:
+            os.chmod(path, target)
+        if read_only(path) != enabled:
+            raise OSError('Filesystem did not apply the requested permission')
+        return
+
     # Use an open descriptor to avoid chmod following a replaced symlink.
     fd = os.open(path, os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK)
     try:
