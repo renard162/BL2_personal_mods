@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Map vertical wheel detents to left clicks while Scroll Lock and RMB are on."""
+
 import argparse
 import signal
 import sys
@@ -7,7 +8,8 @@ import time
 from contextlib import closing
 from pathlib import Path
 
-from evdev import InputDevice, UInput, ecodes as E
+from evdev import InputDevice, UInput
+from evdev import ecodes as E
 
 WHEEL_CODES = {E.REL_WHEEL, E.REL_WHEEL_HI_RES}
 
@@ -31,7 +33,11 @@ class Remapper:
             return value == 1
         except (OSError, ValueError) as exc:
             if not self.warned:
-                print(f"Scroll Lock unavailable; passing wheel through: {exc}", file=sys.stderr, flush=True)
+                print(
+                    f"Scroll Lock unavailable; passing wheel through: {exc}",
+                    file=sys.stderr,
+                    flush=True,
+                )
                 self.warned = True
             return False
 
@@ -71,8 +77,18 @@ def stop(_signum, _frame):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--mouse", required=True, type=Path, help="physical mouse /dev/input/by-id/...-event-mouse")
-    parser.add_argument("--led", required=True, type=Path, help="/sys/class/leds/...::scrolllock/brightness")
+    parser.add_argument(
+        "--mouse",
+        required=True,
+        type=Path,
+        help="physical mouse /dev/input/by-id/...-event-mouse",
+    )
+    parser.add_argument(
+        "--led",
+        required=True,
+        type=Path,
+        help="/sys/class/leds/...::scrolllock/brightness",
+    )
     args = parser.parse_args()
     signal.signal(signal.SIGTERM, stop)
     signal.signal(signal.SIGHUP, stop)
@@ -85,13 +101,32 @@ def main():
         raise ValueError(f"unexpected initial LED value: {initial_led}")
     with closing(InputDevice(str(args.mouse))) as mouse:
         caps = mouse.capabilities()
-        if not {E.BTN_LEFT, E.BTN_RIGHT}.issubset(caps.get(E.EV_KEY, [])) or not {E.REL_X, E.REL_Y, E.REL_WHEEL}.issubset(caps.get(E.EV_REL, [])):
-            raise ValueError("Selected input device is not a compatible relative mouse with a legacy vertical wheel")
+        if not {E.BTN_LEFT, E.BTN_RIGHT}.issubset(caps.get(E.EV_KEY, [])) or not {
+            E.REL_X,
+            E.REL_Y,
+            E.REL_WHEEL,
+        }.issubset(caps.get(E.EV_REL, [])):
+            raise ValueError(
+                "Selected input device is not a compatible relative mouse with a legacy vertical wheel"
+            )
         if mouse.active_keys():
             raise RuntimeError("Release all mouse buttons before starting")
-        with UInput.from_device(mouse, name="BL2 Virtual Mouse", vendor=mouse.info.vendor, product=mouse.info.product, version=mouse.info.version, bustype=mouse.info.bustype, input_props=mouse.input_props()) as virtual:
-            print(f"Mouse: {mouse.name}; Scroll Lock: {initial_led}; keep mouse still for 2 seconds", flush=True)
-            time.sleep(2)  # Allow udev and the graphical session to discover the virtual mouse.
+        with UInput.from_device(
+            mouse,
+            name="BL2 Virtual Mouse",
+            vendor=mouse.info.vendor,
+            product=mouse.info.product,
+            version=mouse.info.version,
+            bustype=mouse.info.bustype,
+            input_props=mouse.input_props(),
+        ) as virtual:
+            print(
+                f"Mouse: {mouse.name}; Scroll Lock: {initial_led}; keep mouse still for 2 seconds",
+                flush=True,
+            )
+            time.sleep(
+                2
+            )  # Allow udev and the graphical session to discover the virtual mouse.
             # Discard queued physical events from before the grab; X11 already received them.
             try:
                 while True:
@@ -102,13 +137,17 @@ def main():
                 raise RuntimeError("Release all mouse buttons before starting")
             with mouse.grab_context():
                 if mouse.active_keys():
-                    raise RuntimeError("Mouse button pressed during startup; restart with buttons released")
+                    raise RuntimeError(
+                        "Mouse button pressed during startup; restart with buttons released"
+                    )
                 print("Remapper running; Ctrl+C stops it.", flush=True)
                 remapper = Remapper(virtual, scroll_lock)
                 frame = []
                 for event in mouse.read_loop():
                     if event.type == E.EV_SYN and event.code == E.SYN_DROPPED:
-                        raise RuntimeError("Input queue overflow; stopping to restore the physical mouse")
+                        raise RuntimeError(
+                            "Input queue overflow; stopping to restore the physical mouse"
+                        )
                     if event.type == E.EV_SYN and event.code == E.SYN_REPORT:
                         remapper.frame(frame)
                         frame.clear()
