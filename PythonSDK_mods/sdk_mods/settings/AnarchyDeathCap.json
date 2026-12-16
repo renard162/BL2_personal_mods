@@ -1,0 +1,12 @@
+{
+    "options": {
+        "Max stacks to lose on death": 50,
+        "Requires Rational Anarchist": true,
+        "Persists on game quit": true,
+        "persistent_anarchy_data": {
+            "Save000D.sav": 113,
+            "Save001B.sav": 29
+        }
+    },
+    "enabled": false
+}

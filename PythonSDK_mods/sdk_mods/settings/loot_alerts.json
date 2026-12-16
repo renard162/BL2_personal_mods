@@ -1,0 +1,211 @@
+{
+    "options": {
+        "Rarities": {
+            "purple": {
+                "Announce": false,
+                "Sound": "Off",
+                "Sound Range (m)": 305,
+                "Sound Volume (%)": 100,
+                "Marker": "Off",
+                "Loot Beam": false,
+                "Beam Height": "Same As All",
+                "Halo": false,
+                "Orbs": false,
+                "Twinkles": false,
+                "Star Crown": false,
+                "Beam Pulse": false
+            },
+            "etech": {
+                "Announce": false,
+                "Sound": "Off",
+                "Sound Range (m)": 305,
+                "Sound Volume (%)": 100,
+                "Marker": "Off",
+                "Loot Beam": true,
+                "Beam Height": "Same As All",
+                "Halo": false,
+                "Orbs": false,
+                "Twinkles": false,
+                "Star Crown": false,
+                "Beam Pulse": false
+            },
+            "unique": {
+                "Announce": false,
+                "Sound": "Off",
+                "Sound Range (m)": 305,
+                "Sound Volume (%)": 100,
+                "Marker": "Off",
+                "Loot Beam": true,
+                "Beam Height": "Same As All",
+                "Halo": false,
+                "Orbs": false,
+                "Twinkles": false,
+                "Star Crown": false,
+                "Beam Pulse": false
+            },
+            "legendary": {
+                "Announce": false,
+                "Sound": "Off",
+                "Sound Range (m)": 305,
+                "Sound Volume (%)": 100,
+                "Marker": "Off",
+                "Loot Beam": true,
+                "Beam Height": "Same As All",
+                "Halo": false,
+                "Orbs": false,
+                "Twinkles": false,
+                "Star Crown": false,
+                "Beam Pulse": false
+            },
+            "pearl": {
+                "Announce": false,
+                "Sound": "Off",
+                "Sound Range (m)": 305,
+                "Sound Volume (%)": 100,
+                "Marker": "Off",
+                "Loot Beam": true,
+                "Beam Height": "Same As All",
+                "Halo": true,
+                "Orbs": false,
+                "Twinkles": false,
+                "Star Crown": false,
+                "Beam Pulse": false
+            },
+            "seraph": {
+                "Announce": false,
+                "Sound": "Off",
+                "Sound Range (m)": 305,
+                "Sound Volume (%)": 100,
+                "Marker": "Off",
+                "Loot Beam": true,
+                "Beam Height": "Same As All",
+                "Halo": true,
+                "Orbs": true,
+                "Twinkles": false,
+                "Star Crown": false,
+                "Beam Pulse": false
+            },
+            "effervescent": {
+                "Announce": false,
+                "Sound": "Off",
+                "Sound Range (m)": 305,
+                "Sound Volume (%)": 100,
+                "Marker": "Off",
+                "Loot Beam": true,
+                "Beam Height": "Same As All",
+                "Halo": true,
+                "Orbs": true,
+                "Twinkles": true,
+                "Star Crown": true,
+                "Beam Pulse": true
+            },
+            "modded": {
+                "Announce": false,
+                "Sound": "Off",
+                "Sound Range (m)": 305,
+                "Sound Volume (%)": 100,
+                "Marker": "Off",
+                "Loot Beam": true,
+                "Beam Height": "Same As All",
+                "Halo": true,
+                "Orbs": true,
+                "Twinkles": true,
+                "Star Crown": true,
+                "Beam Pulse": true
+            },
+            "mod_5_5": {
+                "Announce": false,
+                "Sound": "Off",
+                "Sound Range (m)": 305,
+                "Sound Volume (%)": 100,
+                "Marker": "Off",
+                "Loot Beam": true,
+                "Beam Height": "Same As All",
+                "Halo": true,
+                "Orbs": true,
+                "Twinkles": true,
+                "Star Crown": true,
+                "Beam Pulse": true
+            }
+        },
+        "Loot Filter": {
+            "Loot Filter": false,
+            "Guns": "Keep All",
+            "Shields": "Keep All",
+            "Grenade Mods": "Keep All",
+            "Class Mods": "Keep All",
+            "Relics": "Keep All",
+            "Keep Uniques": true,
+            "Keep Modded Rarities": true,
+            "Your Own Drops Too": false
+        },
+        "Announcements": {
+            "Announcements": false,
+            "Banner Size (%)": 95,
+            "Banner Time (s)": 10,
+            "Banners At Once": 20,
+            "Banner Position": "Above Action Skill",
+            "Move Left / Right (%)": 0,
+            "Move Up / Down (%)": -7,
+            "Text Outline": false,
+            "Your Own Drops": true
+        },
+        "Sounds": {
+            "Drop Sounds": false,
+            "One Sound Per Burst": true,
+            "Your Own Drops": false,
+            "Directional Sound": {
+                "Directional Sounds": true,
+                "Direction Strength (%)": 85,
+                "Behind You Muffled (%)": 70,
+                "Far Away Muffled (%)": 40
+            }
+        },
+        "Markers": {
+            "Markers": false,
+            "Marker Size (%)": 50,
+            "Markers Drawn At Once": 30,
+            "Marker Height (%)": 100,
+            "Marker Range (m)": 150,
+            "Show Distance": false,
+            "Names Up Close": true,
+            "Off-Screen Markers": false,
+            "Text Outline": true,
+            "Your Own Drops": true,
+            "Item Markers Hidden": false
+        },
+        "Compass": {
+            "Compass Icons": false,
+            "Compass Icon": "Customization Station",
+            "Your Own Drops": true
+        },
+        "Beam Particles": {
+            "Loot Beams": true,
+            "Beam Height (%)": 450,
+            "Your Own Drops": true,
+            "Other Pickups": {
+                "Other Pickup Beams": true,
+                "Ammo Beam Height (%)": 100,
+                "Health Beam Height (%)": 100,
+                "Money Beam Height (%)": 50,
+                "Eridium Beam Height (%)": 200
+            }
+        },
+        "Embers": {
+            "Embers": false,
+            "Ember Amount": 125,
+            "Ember Items": 50,
+            "Ember Range (m)": 150,
+            "Sparks Engine": "Auto"
+        },
+        "Rarity Effects": {
+            "Rarity Effects": true
+        },
+        "Sound Range Default Raised": true
+    },
+    "keybinds": {
+        "Hide Item Markers": "H",
+        "Loot Filter On/Off": "J"
+    },
+    "enabled": true
+}

@@ -1,0 +1,75 @@
+{
+    "options": {
+        "Actions": {},
+        "Include Item Type": false,
+        "Include Part Slots": false,
+        "Font Size": 12,
+        "Remove Descriptions": false,
+        "Weapons": {
+            "Accessory": true,
+            "2nd Accessory": true,
+            "Barrel": true,
+            "Body": false,
+            "Element": false,
+            "Grip": true,
+            "Material": false,
+            "Sight": true,
+            "Stock": true,
+            "Definition": false
+        },
+        "Shields": {
+            "Accessory": true,
+            "Battery": true,
+            "Body": true,
+            "Capacitor": true,
+            "Material": false,
+            "Definition": false,
+            "Extras": true
+        },
+        "Grenades": {
+            "Accessory": false,
+            "Blast Radius": false,
+            "Child Count": false,
+            "Damage": false,
+            "Delivery": false,
+            "Material": false,
+            "Payload": false,
+            "Status Damage": false,
+            "Trigger": false,
+            "Definition": false
+        },
+        "Class Mods": {
+            "Specialization": false,
+            "Primary": false,
+            "Secondary": false,
+            "Penalty": false,
+            "Definition": false,
+            "Extras": false
+        },
+        "Relics": {
+            "Body": false,
+            "Upgrade": false,
+            "Alpha": false,
+            "Beta": false,
+            "Gamma": false,
+            "Delta": false,
+            "Epsilon": false,
+            "Zeta": false,
+            "Definition": false,
+            "Extras": false
+        },
+        "Oz Kits": {
+            "Body": false,
+            "Upgrade": true,
+            "Alpha": false,
+            "Beta": false,
+            "Gamma": false,
+            "Delta": false,
+            "Epsilon": false,
+            "Zeta": false,
+            "Definition": false,
+            "Extras": true
+        }
+    },
+    "enabled": true
+}

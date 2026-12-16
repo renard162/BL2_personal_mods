@@ -1,0 +1,30 @@
+{
+    "options": {
+        "Cursor": {
+            "Cursor Key": "Hold",
+            "While The Cursor Is Out": "Keep Playing",
+            "Cursor Speed (%)": 100
+        },
+        "Tooltips": {
+            "Open Tooltips On": "Click",
+            "Tooltip Delay (ms)": 300,
+            "Lock Tooltips": true,
+            "Lock After (ms)": 2000,
+            "When The Cursor Is Put Away": "Close Tooltips",
+            "Tooltip Drawing": "Once (Fast)"
+        },
+        "Mod Sounds Volume (%)": 100,
+        "Mod Sounds At Once": 12,
+        "Directional Sounds": {
+            "Use Direction And Distance": true,
+            "Hearing Range (%)": 100,
+            "Direction Strength (%)": 85,
+            "Behind You Muffled (%)": 70,
+            "Far Away Muffled (%)": 40
+        },
+        "Sounds At Once Default Raised": true
+    },
+    "keybinds": {
+        "Show Cursor": "LeftAlt"
+    }
+}
