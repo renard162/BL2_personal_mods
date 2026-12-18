@@ -1,0 +1,12 @@
+http://thegearcalculator.appspot.com/
+
+Simule para level 50 e gere o link:
+
+http://thegearcalculator.appspot.com/calc?gear=grM0CT032UQ0Tg0w10YJ0--3q08I0
+
+No trecho "grM0CT032UQ" o valor 32 representa o level em hexadecimal, assim:
+
+32 - Level 50
+48 - Level 72
+50 - Level 80
+5A - Overpower 10 (Level 90)

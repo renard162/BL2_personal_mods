@@ -1,0 +1,98 @@
+Maybe I can help. BL2 Is a poor optimized game and heavily configured to reduce resource (memory) consumption during play (this game was developed to run in a PS3 or a mid end PC 5 years old). This way the game suffer from many frame drops.
+
+My system is:
+
+AMD FX-8320
+8Gb Ram
+ATI Radeon HD 7850
+Windows 7
+
+I play BL2 with maximum frame drop to 58 after tweaked game configuration file.
+
+To configure my game first I look to the ground in a closed area (the clap trap hideout in beginning is perfect to this) and configured video in game menu until reach 200 FPS or more in this situation changing resolution, disabling FXAA, ambient occlusion, etc (I measure FPS with steam overlay FPS counter).
+
+Note: Set "Physx Effects" to Low. It's important because the Physx is the great source of FPS drop in this game.
+
+Note 2: set the "View Distance" at least to High, do not use "Very High" to prevent the game to calculate particles that you cannot see.
+
+Note 3: Technically this is your maximum FPS, or at least very close to it.
+
+After that I changed the file "WillowEngine.ini" in (windows 7, I don't know exactly where this file is in windows 10, sorry): "C:\Users\<user name>\Documents\My Games\borderlands 2\willowgame\Config\":
+
+Under "[Engine.Engine]":
+MaxParticleResize=0
+to
+MaxParticleResize=100
+- This will limit the maximum Physx particles calculated from Unlimited (0) to 100. This value will not reduce the graphic quality.
+
+bSmoothFrameRate=True
+to
+ bSmoothFrameRate=False
+- This option was used to optimize the game to "old" computers and do not help with modern graphic cards. (Without this modifications many times, when my FPS drops, the frame rate stay low until I reload the game).
+
+PhysXGpuHeapSize=128
+PhysXMeshCacheSize=8
+To
+PhysXGpuHeapSize=512
+PhysXMeshCacheSize=256
+This modification (and others involving memory allocation) was suggested in an old thread in Gearbox forum by a developer. Unfortunately, the old forum is archived and I cannot find the original thread anymore, sorry.
+
+Under "[Engine.ISVHacks]":
+DisableATITextureFilterOptimizationChecks=True
+to
+DisableATITextureFilterOptimizationChecks=False
+- This option is used to solve Nvidia issues but reduces the performance from ATI cards. You have an ATI card, then change it.
+
+Under "[SystemSettings]":
+DynamicShadows=True
+to
+DynamicShadows=False
+- I know, it slightly reduce the graphic quality, but it drastically increases the FPS.
+
+CompositeDynamicLights=False
+to
+CompositeDynamicLights=True
+- This way the game uses a simplified version of dynamic lights. It’s imperceptible in graphics but help to increase FPS.
+
+Finally, under "[MemoryBudgets]":
+AnimationMB=15
+AudioMB=10
+CodeMB=30
+LevelObjectsMB=4
+TerrainMB=4
+GameDataMB=3
+MaterialMB=1
+ParticleMB=5
+PhysicsMB=10
+ScaleformMB=8
+ShadersMB=10
+SkelMeshMB=2
+StaticMeshMB=10
+TextureMB=120
+To
+AnimationMB=5000
+AudioMB=5000
+CodeMB=5000
+LevelObjectsMB=5000
+TerrainMB=5000
+GameDataMB=5000
+MaterialMB=5000
+ParticleMB=5000
+PhysicsMB=5000
+ScaleformMB=5000
+ShadersMB=5000
+SkelMeshMB=5000
+StaticMeshMB=5000
+TextureMB=5000
+This modification virtually removes the memory allocation cap from game, but even in worst game situation, the memory used will not exceed 2Gb (the maximum that I got is 1,8Gb used by game).
+
+Now an optional modification:
+If you don’t like the thick black line around every sprite, you can disable it and gain some FPS (personally I like this line and for this reason I not changed that):
+Under "[Engine.Engine]":
+ DefaultPostProcessName=WillowEngineMaterials.WillowScenePostProcess
+to
+ DefaultPostProcessName=WillowEngineMaterials.RyanScenePostProcess
+
+I got all informations on old Gearbox forum but the forum is archived and many threads is no more accessible, but maybe you can find more informations about this tweaks googling it.
+
+These modifications will not do any miracle but will help. "Lag spikes" can eventually occur but the frame rate will not drop below 58 FPS for much time, at least in my system.

@@ -1,0 +1,58 @@
+Shotgun:
+GD_Weap_Shotgun.Accessory.SG_Accessory_Bayonet_2			Melee Damage
+GD_Weap_Shotgun.Accessory.SG_Accessory_MoonClip				Mag Size
+GD_Weap_Shotgun.Accessory.SG_Accessory_ShotgunShell			General Boost
+GD_Weap_Shotgun.Accessory.SG_Accessory_Tech_2				Fire Rate
+GD_Weap_Shotgun.Accessory.SG_Accessory_Tech_3				Critical Damage
+GD_Weap_Shotgun.Accessory.SG_Accessory_Tech_4				Reload Speed
+GD_Weap_Shotgun.Accessory.SG_Accessory_VerticalGrip			Extra Pellets
+
+
+Assault Rifle:
+GD_Weap_AssaultRifle.Accessory.AR_Accessory_BanditClamp_Damage		Extra Damage
+GD_Weap_AssaultRifle.Accessory.AR_Accessory_BanditClamp_Wild		Fire Rate/Damage
+GD_Weap_AssaultRifle.Accessory.AR_Accessory_Bayonet_2			Melee Damage
+GD_Weap_AssaultRifle.Accessory.AR_Accessory_Box_BulletSpeed		Bullet Speed
+GD_Weap_AssaultRifle.Accessory.AR_Accessory_Foregrip_Stability		Fast Recoil Recover
+GD_Weap_AssaultRifle.Accessory.AR_Accessory_Shroud1_MagSize		Mag Size
+GD_Weap_AssaultRifle.Accessory.AR_Accessory_Shroud2_Accuracy		Accuracy Bonus
+
+
+Pistol:
+GD_Weap_Pistol.Accessory.Pistol_Accessory_Bayonet_2			Melee Damage
+GD_Weap_Pistol.Accessory.Pistol_Accessory_Laser_Accuracy		Accuracy Bonus
+GD_Weap_Pistol.Accessory.Pistol_Accessory_Laser_Double			Extra Bullets
+GD_Weap_Pistol.Accessory.Pistol_Accessory_Stock_Stability		Fast Recoil Recover
+GD_Weap_Pistol.Accessory.Pistol_Accessory_Tech_1_Mag			Mag Size
+GD_Weap_Pistol.Accessory.Pistol_Accessory_Tech_2_Damage			Damage Bonus
+GD_Weap_Pistol.Accessory.Pistol_Accessory_Tech_3_Firerate		Fire Rate Bonus
+
+
+Launcher:
+GD_Weap_Launchers.Accessory.RL_Accessory_BodyMod_1_Mag			Mag Size
+GD_Weap_Launchers.Accessory.RL_Accessory_BodyMod_2_Acc			Accuracy Bonus
+GD_Weap_Launchers.Accessory.RL_Accessory_Gripper_Reload			Reload Speed
+GD_Weap_Launchers.Accessory.RL_Accessory_Handle_SwapSpeed		Weapon Swap Speed
+GD_Weap_Launchers.Accessory.RL_Accessory_StockCover_RocketSpeed		Rocket Speed
+GD_Weap_Launchers.Accessory.RL_Accessory_StockTube_FireRate		Fire Rate Bonus
+GD_Weap_Launchers.Accessory.RL_Accessory_TipCover_Damage		Damage Bonus
+
+
+Sniper:
+GD_Weap_SniperRifles.Accessory.Sniper_Accessory_Bayonet1		Melee Damage
+GD_Weap_SniperRifles.Accessory.Sniper_Accessory_Bipod1_Accuracy		Accuracy Bonus
+GD_Weap_SniperRifles.Accessory.Sniper_Accessory_Bipod2_Critical		Critical Bonus
+GD_Weap_SniperRifles.Accessory.Sniper_Accessory_Foregrip_Stability	Fast Recoil Recover
+GD_Weap_SniperRifles.Accessory.Sniper_Accessory_Mount1_Mag		Mag Size
+GD_Weap_SniperRifles.Accessory.Sniper_Accessory_Mount2_FireRate		Fire Rate Bonus
+GD_Weap_SniperRifles.Accessory.Sniper_Accessory_Mount3_Damage		Damage Bonus
+
+
+SMG:
+GD_Weap_SMG.Accessory.SMG_Accessory_Bayonet_2				Melee Damage
+GD_Weap_SMG.Accessory.SMG_Accessory_Body1_Accurate			Accuracy Bonus
+GD_Weap_SMG.Accessory.SMG_Accessory_Body2_Damage			Damage Bonus
+GD_Weap_SMG.Accessory.SMG_Accessory_Body3_Accelerated			Bullet Speed
+GD_Weap_SMG.Accessory.SMG_Accessory_Stock1_Stabilized			Fast Recoil Recover
+GD_Weap_SMG.Accessory.SMG_Accessory_Stock2_Reload			Reload Speed
+
